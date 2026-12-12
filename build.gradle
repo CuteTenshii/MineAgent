@@ -91,10 +91,10 @@ dependencies {
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 
 	// The settings screen; bundled inside the jar so players do not need to install it.
-	implementation("me.shedaniel.cloth:cloth-config-fabric:26.3.159") {
+	implementation("me.shedaniel.cloth:cloth-config-fabric:26.4.162") {
 		exclude group: "net.fabricmc.fabric-api"
 	}
-	include "me.shedaniel.cloth:cloth-config-fabric:26.3.159"
+	include "me.shedaniel.cloth:cloth-config-fabric:26.4.162"
 	// Optional: Mod Menu's Config button opens the settings screen when it is installed.
 	clientCompileOnly "com.terraformersmc:modmenu:21.0.1"
 	localRuntime("com.terraformersmc:modmenu:21.0.1") {
