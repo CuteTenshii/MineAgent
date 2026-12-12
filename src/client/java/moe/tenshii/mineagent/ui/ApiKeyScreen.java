@@ -62,8 +62,8 @@ public final class ApiKeyScreen extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-		super.extractRenderState(graphics, mouseX, mouseY, a);
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
+		super.extractRenderState(graphics);
 		int top = height / 2 - 20;
 		graphics.text(font, title, (width - font.width(title)) / 2, top - 34, 0xFFFFFFFF);
 		Component note = Component.literal("Paste the key (Ctrl+V). It is saved to config/mineagent.json.");
