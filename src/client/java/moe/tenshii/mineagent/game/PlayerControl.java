@@ -90,17 +90,17 @@ public final class PlayerControl {
 
 	public static void turnTowards(LocalPlayer player, float yaw, float pitch) {
 		float currentYaw = player.getYRot();
-		float yawDelta = Mth.clamp(Mth.wrapDegrees(yaw - currentYaw), -MAX_TURN_PER_TICK, MAX_TURN_PER_TICK);
-		float pitchDelta = Mth.clamp(pitch - player.getXRot(), -MAX_TURN_PER_TICK, MAX_TURN_PER_TICK);
+		float yawDelta = Math.clamp(Mth.wrapDegrees(yaw - currentYaw), -MAX_TURN_PER_TICK, MAX_TURN_PER_TICK);
+		float pitchDelta = Math.clamp(pitch - player.getXRot(), -MAX_TURN_PER_TICK, MAX_TURN_PER_TICK);
 		player.setYRot(currentYaw + yawDelta);
-		player.setXRot(Mth.clamp(player.getXRot() + pitchDelta, -90.0F, 90.0F));
+		player.setXRot(Math.clamp(player.getXRot() + pitchDelta, -90.0F, 90.0F));
 	}
 
 	public static boolean isFacing(LocalPlayer player, Vec3 target, float toleranceDegrees) {
 		Vec3 eye = player.getEyePosition();
 		Vec3 wanted = target.subtract(eye).normalize();
 		Vec3 look = player.getLookAngle();
-		double dot = Mth.clamp(wanted.dot(look), -1.0, 1.0);
+		double dot = Math.clamp(wanted.dot(look), -1.0, 1.0);
 		return Math.toDegrees(Math.acos(dot)) <= toleranceDegrees;
 	}
 
@@ -349,7 +349,7 @@ public final class PlayerControl {
 		float yaw = (float) (Mth.atan2(dz, dx) * Mth.RAD_TO_DEG) - 90.0F;
 		float pitch = (float) -(Mth.atan2(dy, Math.sqrt(dx * dx + dz * dz)) * Mth.RAD_TO_DEG);
 		player.setYRot(yaw);
-		player.setXRot(Mth.clamp(pitch, -90.0F, 90.0F));
+		player.setXRot(Math.clamp(pitch, -90.0F, 90.0F));
 	}
 
 	/**
