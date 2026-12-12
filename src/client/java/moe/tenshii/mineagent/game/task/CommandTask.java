@@ -1,5 +1,6 @@
 package moe.tenshii.mineagent.game.task;
 
+import com.mojang.brigadier.CommandDispatcher;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
