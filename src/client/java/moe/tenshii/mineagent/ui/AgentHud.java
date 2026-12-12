@@ -6,7 +6,6 @@ import moe.tenshii.mineagent.agent.AgentController;
 import moe.tenshii.mineagent.config.AgentConfig;
 import moe.tenshii.mineagent.config.HudCorner;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -25,7 +24,7 @@ public final class AgentHud implements HudElement {
 	private static final int MARGIN = 2;
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
 		AgentController controller = AgentController.get();
 		String goal = controller.currentGoal();
 		Minecraft mc = Minecraft.getInstance();
