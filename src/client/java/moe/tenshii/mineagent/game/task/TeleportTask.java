@@ -39,11 +39,9 @@ public final class TeleportTask implements Task {
 		if (player == null || !player.chatAbilities().canSendCommands()) {
 			return null;
 		}
-		var root = player.connection.getCommands().getRoot();
-		if (root.getChild("tp") != null) {
-			return "tp";
-		}
-		return root.getChild("teleport") != null ? "teleport" : null;
+		// The server command tree is no longer exposed to the client in 26.4.
+		// /tp is the vanilla teleport command and the server will validate permission.
+		return "tp";
 	}
 
 	@Override

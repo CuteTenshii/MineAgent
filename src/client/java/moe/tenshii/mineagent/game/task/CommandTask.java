@@ -1,8 +1,6 @@
 package moe.tenshii.mineagent.game.task;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.ParseResults;
-import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -12,10 +10,7 @@ import moe.tenshii.mineagent.game.TaskFailure;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommands;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.multiplayer.ClientPacketListener;
-import net.minecraft.client.multiplayer.ClientSuggestionProvider;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import org.jspecify.annotations.Nullable;
 
@@ -84,7 +79,7 @@ public final class CommandTask implements Task {
 			throw new TaskFailure("Running commands is turned off. The person you work for can allow it in /agent config.");
 		}
 		LocalPlayer player = mc.player;
-		ClientPacketListener connection = player.connection;
+		var connection = player.connection;
 		if (!player.chatAbilities().canSendCommands()) {
 			throw new TaskFailure("This player cannot send commands right now (chat or commands are restricted).");
 		}
@@ -93,16 +88,8 @@ public final class CommandTask implements Task {
 		if (clientCommands != null && clientCommands.getRoot().getChild(root) != null) {
 			throw new TaskFailure("/" + root + " is a client-side mod command, not a server command; run_command only sends server commands.");
 		}
-		CommandDispatcher<ClientSuggestionProvider> dispatcher = connection.getCommands();
-		ParseResults<ClientSuggestionProvider> parse = dispatcher.parse(command, connection.getSuggestionsProvider());
-		CommandSyntaxException error = Commands.getParseException(parse);
-		if (error != null) {
-			throw new TaskFailure("Not sent: " + error.getMessage() + ". The server only lists the commands this player may use,"
-				+ " so an unknown command usually means no permission for it.");
-		}
-		if (parse.getContext().getLastChild().getCommand() == null) {
-			throw new TaskFailure("Not sent: /" + command + " is incomplete; it needs more arguments.");
-		}
+		// 26.4 no longer exposes the server command dispatcher to the client. Send the command
+		// and let the server validate it; any rejection is collected as a system reply.
 		listening = this;
 		sent = true;
 		connection.sendCommand(command);

@@ -54,7 +54,7 @@ public sealed interface Aim {
 	record Angle(@Nullable Float yaw, @Nullable Float pitch) implements Aim {
 		@Override
 		public Rotation rotation(Minecraft mc, LocalPlayer player) {
-			return new Rotation(yaw == null ? player.getYRot() : yaw, pitch == null ? player.getXRot() : Mth.clamp(pitch, -90.0F, 90.0F));
+			return new Rotation(yaw == null ? player.getYRot() : yaw, pitch == null ? player.getXRot() : Math.clamp(pitch, -90.0F, 90.0F));
 		}
 
 		@Override

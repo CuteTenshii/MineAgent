@@ -235,7 +235,7 @@ public final class AgentController {
 		// The answer may take a while, so the player gets their character back meanwhile, as at the turn limit.
 		mc.execute(() -> {
 			PlayerControl.releaseControl(mc);
-			mc.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.NOTE_BLOCK_PLING, 1.5F));
+			mc.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.NOTE_BLOCK_PLING, 1.5F, 1.0F));
 		});
 		notify(Component.literal("Question: ").withStyle(ChatFormatting.YELLOW, ChatFormatting.BOLD)
 			.append(ChatMarkdown.render(question, Style.EMPTY.applyFormat(ChatFormatting.WHITE))));
